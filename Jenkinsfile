@@ -32,7 +32,7 @@ pipeline {
         }
 	stage('Deployment') {
 	   steps {
-		sh 'scp target/flipkarts.war root@172.31.32.158:/root/tomcat/apache-tomcat-11.0.30/webapps"
+		sh 'scp target/flipkarts.war root@172.31.27.13:/root/tomcat/apache-tomcat-11.0.30/webapps"
 	}
     }
 }
