@@ -25,7 +25,7 @@ pipeline {
 	    }
 	}
 
-        stage('Package as WAR') {
+        stage('Package as WAR') 
             steps {
                 sh 'mvn package'
             }
