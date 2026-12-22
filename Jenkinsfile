@@ -1,39 +1,20 @@
 pipeline {
-    agent any
-
-    stages {
-        stage('Clone-Repo') {
-	    	steps {
-	        	checkout scm
-	    	}
-        }
-	stage('Build') {
-		steps {
-			sh 'mvn install'
+  agent any
+	stages {
+		stage('clone stage') {
+			steps {
+				checkout scm
+			}
 		}
-	}	
- 
-	stage ('Compile'){
-	        steps {
-			sh 'mvn clean compile'
-                }
+		stage('build stage') {
+			steps {
+				sh 'mvn install'
+			}
+		}
+		stage('deployemnt stage') {
+			steps {
+				sh 'scp target/flipkarts.war root@ 172.31.45.216:/root/tomcat/apache-tomcat-11.0.30/webapps'
+			}
+		}
 	}
-
-	stage('Run Tests') {
-	    steps {
-	       sh 'mvn test'
-	    }
-	}
-
-        stage('Package as WAR') 
-            steps {
-                sh 'mvn package'
-            }
-        }
-	stage('Deployment') {
-	   steps {
-		sh 'scp target/flipkarts.war root@172.31.45.216:/root/tomcat/apache-tomcat-11.0.30/webapps'
-	   }
-	}
- }
 }
