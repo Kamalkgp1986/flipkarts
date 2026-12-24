@@ -1,3 +1,0 @@
-kamal
-kumar
-jenkins::
