@@ -1,4 +1,4 @@
-pipeline {
+Pipeline {
 	agent any 
 	stages {
 		stage('clone') {
@@ -6,7 +6,7 @@ pipeline {
 				checkout scm
 			}
 		}
-		stage('build'){
+		stage('build') {
 			steps {
 				sh 'mvn install'
 			}
