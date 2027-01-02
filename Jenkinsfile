@@ -1,19 +1,19 @@
 pipeline {
-	agent any 
+	agent any
 	 stages {
-		 stage('clone stage') {
+		 stage('clone') {
 			 steps {
 				 checkout scm
 			 }
 		 }
-		 stage('build stage') {
+		 stage('build') {
 			 steps {
-				 sh 'mvn clean install'
+				 sh 'mvn install'
 			 }
 		 }
-		 stage('deploy stage') {
-			 steps {
-				 sh 'scp target/flipkarts.war root@172.31.46.215:/root/test/apache-tomcat-11.0.30/webapps'
+		 stage('deploy') {
+			 stpes {
+				 sh 'scp targets/flipkarts.war  root@172.31.41.73:/root/test/apache-tomcat-11.0.30/webapps'
 			 }
 		 }
 	 }
