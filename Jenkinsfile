@@ -8,7 +8,7 @@ pipeline {
 		 }
 		 stage('build') {
 			 steps {
-				 sh 'mvn install'
+				 sh 'mvn clean install'
 			 }
 		 }
 		 stage('deploy') {
